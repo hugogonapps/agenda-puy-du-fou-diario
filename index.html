@@ -334,7 +334,7 @@
         const BUFFER_QUEUE = 15;
         const METERS_PER_MIN = 70;
         const START_HOUR = 10;
-        const END_HOUR = 23; // Ampliado a las 23h por El Sueño de Toledo
+        const END_HOUR = 23; 
         const WIDTH_PER_HOUR = 100;
 
         const LOC = {
@@ -347,33 +347,34 @@
             ASKAR: 'askar',
             PALO: 'palo',
             CORTEJO: 'cortejo',
-            SUENO: 'sueno' // Nueva ubicación
+            SUENO: 'sueno' 
         };
 
         const shows = [
             { name: "A Pluma y Espada", locationId: LOC.COMEDIA, locationName: "Corral de Comedias", mapsLink: "https://maps.app.goo.gl/R2ap9kRK2iDnntzr6", type: "fixed", times: ["10:30", "12:00", "13:30", "15:00", "16:30", "18:00", "19:30"], duration: 30 },
             { name: "El Último Cantar", locationId: LOC.VIVAR, locationName: "Castillo de Vivar", mapsLink: "https://maps.app.goo.gl/j1FpgSGmwwgQppci8", type: "fixed", times: ["10:45", "12:00", "14:15", "16:00", "17:30", "19:00", "20:30"], duration: 30 },
-            { name: "Allende la Mar Océana", locationId: LOC.OCEAN, locationName: "La Puebla Real", mapsLink: "https://maps.app.goo.gl/rPWjt43hnUt1DDQo7", type: "continuous", start: "12:00", end: "20:00", duration: 25, description: "Inmersivo continuo" },
+            { name: "Allende la Mar Océana", locationId: LOC.OCEAN, locationName: "La Puebla Real", mapsLink: "https://maps.app.goo.gl/ZccgnwxQkocC3nYU8", type: "continuous", start: "12:00", end: "20:00", duration: 25, description: "Inmersivo continuo" },
             { name: "Cetrería de Reyes", locationId: LOC.ASKAR, locationName: "El Askar Andalusí", mapsLink: "https://maps.app.goo.gl/ShEMPowdPFUt9GUD7", type: "fixed", times: ["10:15", "11:45", "13:15", "16:00", "17:30"], duration: 30 },
             { name: "El Misterio de Sorbaces", locationId: LOC.SORBACES, locationName: "Recinto Visigodo", mapsLink: "https://maps.app.goo.gl/gj5YApzuDK5XRwjJ6", type: "fixed", times: ["11:30", "13:00", "15:45", "17:15"], duration: 25 },
             { name: "El Tambor de la Libertad", locationId: LOC.TAMBOR, locationName: "Plaza Mayor", mapsLink: "https://maps.app.goo.gl/xPRkUxmK3jKpvRQ79", type: "fixed", times: ["12:45", "14:30", "17:00", "18:30"], duration: 25 },
             { name: "El Espadero de Vivar", locationId: LOC.VIVAR, locationName: "Castillo de Vivar", mapsLink: "https://maps.app.goo.gl/L97ciBLw7sgry7Ro6", type: "fixed", times: ["13:45", "19:00"], duration: 30 },
-            { name: "Elucubraciones del Sereno (Mañana)", locationId: LOC.OCEAN, locationName: "La Puebla Real", type: "continuous", start: "14:00", end: "15:00", duration: 15 },
-            { name: "Elucubraciones del Sereno (Tarde)", locationId: LOC.OCEAN, locationName: "La Puebla Real", type: "continuous", start: "18:00", end: "19:00", duration: 15 },
+            { name: "Elucubraciones del Sereno (Mañana)", locationId: LOC.OCEAN, locationName: "La Puebla Real", mapsLink: "https://maps.app.goo.gl/xVWUtsXkkAcqyn8L7", type: "continuous", start: "14:00", end: "15:00", duration: 15 },
+            { name: "Elucubraciones del Sereno (Tarde)", locationId: LOC.OCEAN, locationName: "La Puebla Real", mapsLink: "https://maps.app.goo.gl/xVWUtsXkkAcqyn8L7", type: "continuous", start: "18:00", end: "19:00", duration: 15 },
             { name: "El Sueño de Toledo", locationId: LOC.SUENO, locationName: "Gradas El Sueño de Toledo", type: "special", times: ["22:00"], duration: 80 }
         ];
 
+        // Adjusted walking matrix to reflect the proximity of Ocean (Puebla Real) to Vivar and Comedia, and the actual layout.
         const walkingMatrix = {
-            [LOC.ENTRANCE]: { [LOC.VIVAR]: 5,  [LOC.COMEDIA]: 8,  [LOC.OCEAN]: 12, [LOC.SORBACES]: 10, [LOC.ASKAR]: 18, [LOC.TAMBOR]: 15, [LOC.PALO]: 10, [LOC.CORTEJO]: 0, [LOC.SUENO]: 5 },
-            [LOC.VIVAR]:    { [LOC.ENTRANCE]: 5, [LOC.COMEDIA]: 8,  [LOC.OCEAN]: 15, [LOC.SORBACES]: 12, [LOC.ASKAR]: 20, [LOC.TAMBOR]: 18, [LOC.PALO]: 8,  [LOC.CORTEJO]: 5, [LOC.SUENO]: 10 },
-            [LOC.COMEDIA]:  { [LOC.ENTRANCE]: 8, [LOC.VIVAR]: 8,  [LOC.OCEAN]: 10, [LOC.SORBACES]: 8,  [LOC.ASKAR]: 15, [LOC.TAMBOR]: 12, [LOC.PALO]: 5,  [LOC.CORTEJO]: 8, [LOC.SUENO]: 12 },
-            [LOC.OCEAN]:    { [LOC.ENTRANCE]: 12, [LOC.VIVAR]: 15, [LOC.COMEDIA]: 10, [LOC.SORBACES]: 8,  [LOC.ASKAR]: 10, [LOC.TAMBOR]: 5,  [LOC.PALO]: 10, [LOC.CORTEJO]: 12, [LOC.SUENO]: 15 },
-            [LOC.SORBACES]: { [LOC.ENTRANCE]: 10, [LOC.VIVAR]: 12, [LOC.COMEDIA]: 8,  [LOC.OCEAN]: 8,  [LOC.ASKAR]: 12, [LOC.TAMBOR]: 8,  [LOC.PALO]: 8,  [LOC.CORTEJO]: 10, [LOC.SUENO]: 15 },
-            [LOC.ASKAR]:    { [LOC.ENTRANCE]: 18, [LOC.VIVAR]: 20, [LOC.COMEDIA]: 15, [LOC.OCEAN]: 10, [LOC.SORBACES]: 12, [LOC.TAMBOR]: 12, [LOC.PALO]: 15, [LOC.CORTEJO]: 18, [LOC.SUENO]: 25 },
-            [LOC.TAMBOR]:   { [LOC.ENTRANCE]: 15, [LOC.VIVAR]: 18, [LOC.COMEDIA]: 12, [LOC.OCEAN]: 5,  [LOC.SORBACES]: 8,  [LOC.ASKAR]: 12, [LOC.PALO]: 12, [LOC.CORTEJO]: 15, [LOC.SUENO]: 20 },
-            [LOC.PALO]:     { [LOC.ENTRANCE]: 10, [LOC.VIVAR]: 8,  [LOC.COMEDIA]: 5,  [LOC.OCEAN]: 10, [LOC.SORBACES]: 8,  [LOC.ASKAR]: 15, [LOC.TAMBOR]: 12, [LOC.CORTEJO]: 10, [LOC.SUENO]: 15 },
-            [LOC.CORTEJO]:  { [LOC.ENTRANCE]: 0, [LOC.VIVAR]: 5, [LOC.COMEDIA]: 8, [LOC.OCEAN]: 12, [LOC.SORBACES]: 10, [LOC.ASKAR]: 18, [LOC.TAMBOR]: 15, [LOC.PALO]: 10, [LOC.SUENO]: 5 },
-            [LOC.SUENO]:    { [LOC.ENTRANCE]: 5, [LOC.VIVAR]: 10, [LOC.COMEDIA]: 12, [LOC.OCEAN]: 15, [LOC.SORBACES]: 15, [LOC.ASKAR]: 25, [LOC.TAMBOR]: 20, [LOC.PALO]: 15, [LOC.CORTEJO]: 5 }
+            [LOC.ENTRANCE]: { [LOC.VIVAR]: 6,  [LOC.COMEDIA]: 8,  [LOC.OCEAN]: 7, [LOC.SORBACES]: 10, [LOC.ASKAR]: 15, [LOC.TAMBOR]: 12, [LOC.PALO]: 10, [LOC.CORTEJO]: 0, [LOC.SUENO]: 5 },
+            [LOC.VIVAR]:    { [LOC.ENTRANCE]: 6, [LOC.COMEDIA]: 6,  [LOC.OCEAN]: 4, [LOC.SORBACES]: 12, [LOC.ASKAR]: 16, [LOC.TAMBOR]: 14, [LOC.PALO]: 8,  [LOC.CORTEJO]: 5, [LOC.SUENO]: 8 },
+            [LOC.COMEDIA]:  { [LOC.ENTRANCE]: 8, [LOC.VIVAR]: 6,  [LOC.OCEAN]: 5, [LOC.SORBACES]: 8,  [LOC.ASKAR]: 12, [LOC.TAMBOR]: 10, [LOC.PALO]: 5,  [LOC.CORTEJO]: 8, [LOC.SUENO]: 10 },
+            [LOC.OCEAN]:    { [LOC.ENTRANCE]: 7, [LOC.VIVAR]: 4, [LOC.COMEDIA]: 5, [LOC.SORBACES]: 8,  [LOC.ASKAR]: 14, [LOC.TAMBOR]: 10,  [LOC.PALO]: 8, [LOC.CORTEJO]: 8, [LOC.SUENO]: 9 },
+            [LOC.SORBACES]: { [LOC.ENTRANCE]: 10, [LOC.VIVAR]: 12, [LOC.COMEDIA]: 8,  [LOC.OCEAN]: 8,  [LOC.ASKAR]: 12, [LOC.TAMBOR]: 8,  [LOC.PALO]: 8,  [LOC.CORTEJO]: 10, [LOC.SUENO]: 14 },
+            [LOC.ASKAR]:    { [LOC.ENTRANCE]: 15, [LOC.VIVAR]: 16, [LOC.COMEDIA]: 12, [LOC.OCEAN]: 14, [LOC.SORBACES]: 12, [LOC.TAMBOR]: 10, [LOC.PALO]: 14, [LOC.CORTEJO]: 16, [LOC.SUENO]: 20 },
+            [LOC.TAMBOR]:   { [LOC.ENTRANCE]: 12, [LOC.VIVAR]: 14, [LOC.COMEDIA]: 10, [LOC.OCEAN]: 10, [LOC.SORBACES]: 8,  [LOC.ASKAR]: 10, [LOC.PALO]: 12, [LOC.CORTEJO]: 12, [LOC.SUENO]: 16 },
+            [LOC.PALO]:     { [LOC.ENTRANCE]: 10, [LOC.VIVAR]: 8,  [LOC.COMEDIA]: 5,  [LOC.OCEAN]: 8, [LOC.SORBACES]: 8,  [LOC.ASKAR]: 14, [LOC.TAMBOR]: 12, [LOC.CORTEJO]: 10, [LOC.SUENO]: 12 },
+            [LOC.CORTEJO]:  { [LOC.ENTRANCE]: 0, [LOC.VIVAR]: 5, [LOC.COMEDIA]: 8, [LOC.OCEAN]: 8, [LOC.SORBACES]: 10, [LOC.ASKAR]: 16, [LOC.TAMBOR]: 12, [LOC.PALO]: 10, [LOC.SUENO]: 5 },
+            [LOC.SUENO]:    { [LOC.ENTRANCE]: 5, [LOC.VIVAR]: 8, [LOC.COMEDIA]: 10, [LOC.OCEAN]: 9, [LOC.SORBACES]: 14, [LOC.ASKAR]: 20, [LOC.TAMBOR]: 16, [LOC.PALO]: 12, [LOC.CORTEJO]: 5 }
         };
 
         // --- STATE ---
@@ -767,7 +768,6 @@
             const formattedTime = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
             if(label) label.innerText = formattedTime;
             
-            // Adjust timeline marker
             if (currentHour >= START_HOUR && currentHour <= END_HOUR) {
                 const nameColWidth = 16 * 16; 
                 const paddingLeft = 8;
