@@ -167,7 +167,6 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans relative">
 
-    <!-- Header -->
     <header class="bg-indigo-900 text-white p-4 shadow-lg sticky top-0 z-40 no-print">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
             <div>
@@ -192,21 +191,23 @@
                     <i data-lucide="list-checks" class="w-5 h-5"></i>
                 </button>
 
+                <button onclick="toggleSettingsModal()" class="bg-slate-700 hover:bg-slate-600 text-white p-2 rounded-lg transition-colors shadow-md" title="Configuración">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                </button>
+
                 <button onclick="printTimeline()" class="bg-indigo-700 hover:bg-indigo-600 text-white p-2 rounded-lg transition-colors shadow-md" title="Imprimir Línea de Tiempo">
                     <i data-lucide="printer" class="w-5 h-5"></i>
                 </button>
 
-                <button onclick="toggleAIModal()" class="bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white px-4 py-1.5 rounded-lg text-sm font-bold shadow-md transition-transform transform hover:scale-105 flex items-center gap-2">
+                <button id="btn-ai-assistant" onclick="toggleAIModal()" class="bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white px-4 py-1.5 rounded-lg text-sm font-bold shadow-md transition-transform transform hover:scale-105 flex items-center gap-2">
                     <i data-lucide="sparkles" class="w-4 h-4"></i> IA
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Content Container -->
     <main class="max-w-6xl mx-auto p-4 min-h-screen pb-24">
         
-        <!-- Legend & Info -->
         <div class="mb-6 space-y-3">
             <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 flex flex-col md:flex-row items-start md:items-center gap-3 text-sm text-blue-800 shadow-sm justify-between">
                 <div class="flex items-start gap-3 flex-1">
@@ -240,10 +241,8 @@
             </div>
         </div>
 
-        <!-- VIEW: Agenda -->
         <div id="view-agenda" class="space-y-4"></div>
 
-        <!-- VIEW: Timeline -->
         <div id="view-timeline" class="hidden overflow-x-auto pb-12 relative">
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 min-w-[800px] relative">
                 <div class="flex border-b border-slate-100 pb-2 mb-2 sticky top-0 bg-white z-40">
@@ -262,7 +261,6 @@
         </div>
     </main>
 
-    <!-- CONFIRM MODAL -->
     <div id="confirm-modal" class="fixed inset-0 bg-black/50 z-[60] hidden backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-xl shadow-2xl max-w-sm w-full p-6 animate-[scaleIn_0.2s_ease-out]">
             <div class="flex items-center gap-3 text-amber-600 mb-4">
@@ -277,7 +275,6 @@
         </div>
     </div>
 
-    <!-- SUMMARY MODAL -->
     <div id="summary-modal" class="fixed inset-0 bg-black/50 z-[70] hidden backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-xl shadow-2xl max-w-md w-full h-[80vh] flex flex-col animate-[scaleIn_0.2s_ease-out]">
             <div class="bg-indigo-900 text-white p-4 rounded-t-xl flex justify-between items-center shrink-0">
@@ -292,7 +289,6 @@
         </div>
     </div>
 
-    <!-- AI Modal -->
     <div id="ai-modal" class="fixed inset-0 bg-black/50 z-50 hidden backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity opacity-0 no-print">
         <div class="bg-white w-full sm:max-w-lg sm:rounded-2xl h-[85vh] sm:h-[650px] flex flex-col shadow-2xl overflow-hidden transform transition-transform translate-y-full sm:translate-y-0">
             <div class="bg-gradient-to-r from-indigo-900 to-purple-900 text-white p-4 flex justify-between items-center shrink-0">
@@ -328,9 +324,58 @@
         </div>
     </div>
 
+    <div id="settings-modal" class="fixed inset-0 bg-black/50 z-[80] hidden backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 animate-[scaleIn_0.2s_ease-out] max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-bold text-xl text-slate-800 flex items-center gap-2"><i data-lucide="settings" class="w-6 h-6 text-indigo-600"></i> Configuración</h3>
+                <button onclick="toggleSettingsModal()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            
+            <div class="mb-6">
+                <h4 class="font-bold text-slate-700 mb-2 flex items-center gap-2"><i data-lucide="key" class="w-4 h-4"></i> Asistente de IA (Gemini)</h4>
+                <p class="text-xs text-slate-500 mb-2">Añade tu API Key para habilitar el Juglar Virtual y el Organizador Mágico. Se guarda en tu navegador.</p>
+                <div class="flex gap-2">
+                    <input type="password" id="api-key-input" placeholder="AIzaSy..." class="flex-1 text-sm p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <button onclick="saveApiKey()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm">Guardar</button>
+                </div>
+                <p id="api-key-status" class="text-xs text-green-600 mt-2 hidden"><i data-lucide="check-circle" class="w-3 h-3 inline"></i> Clave guardada con éxito.</p>
+            </div>
+
+            <div class="border-t border-slate-200 pt-6 mb-6">
+                <h4 class="font-bold text-slate-700 mb-2 flex items-center gap-2"><i data-lucide="share-2" class="w-4 h-4"></i> Compartir Itinerario</h4>
+                <p class="text-xs text-slate-500 mb-4">Descarga tu plan actual para enviarlo a tus amigos (por WhatsApp/Email) o cargarlo en otro dispositivo.</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="exportItinerary()" class="flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-slate-300 shadow-sm">
+                        <i data-lucide="download" class="w-4 h-4"></i> Exportar
+                    </button>
+                    <label class="flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-slate-300 shadow-sm cursor-pointer">
+                        <i data-lucide="upload" class="w-4 h-4"></i> Importar
+                        <input type="file" id="import-itinerary-file" accept=".json" class="hidden" onchange="importItinerary(event)">
+                    </label>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-6">
+                <h4 class="font-bold text-slate-700 mb-2 flex items-center gap-2"><i data-lucide="calendar-clock" class="w-4 h-4"></i> Horarios de Espectáculos</h4>
+                <p class="text-xs text-slate-500 mb-4">Sube tu archivo de horarios modificado. <span class="text-amber-600 font-bold">Cambiar horarios reiniciará el itinerario actual.</span></p>
+                
+                <div class="space-y-3">
+                    <label class="w-full flex items-center justify-center gap-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-indigo-200 cursor-pointer">
+                        <i data-lucide="upload" class="w-4 h-4"></i> Cargar Nuevos Horarios (.json)
+                        <input type="file" id="upload-shows-file" accept=".json" class="hidden" onchange="uploadShowsJson(event)">
+                    </label>
+
+                    <button onclick="restoreDefaultShows()" class="w-full flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 text-red-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-red-200 mt-4">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Restaurar por Defecto
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // --- CONSTANTS ---
-        const apiKey = ""; 
+        let apiKey = localStorage.getItem('puydufou_apikey') || ""; 
         const BUFFER_QUEUE = 15;
         const METERS_PER_MIN = 70;
         const START_HOUR = 10;
@@ -350,7 +395,7 @@
             SUENO: 'sueno' 
         };
 
-        const shows = [
+        const defaultShows = [
             { name: "A Pluma y Espada", locationId: LOC.COMEDIA, locationName: "Corral de Comedias", mapsLink: "https://maps.app.goo.gl/R2ap9kRK2iDnntzr6", type: "fixed", times: ["10:30", "12:00", "13:30", "15:00", "16:30", "18:00", "19:30"], duration: 30 },
             { name: "El Último Cantar", locationId: LOC.VIVAR, locationName: "Castillo de Vivar", mapsLink: "https://maps.app.goo.gl/j1FpgSGmwwgQppci8", type: "fixed", times: ["10:45", "12:00", "14:15", "16:00", "17:30", "19:00", "20:30"], duration: 30 },
             { name: "Allende la Mar Océana", locationId: LOC.OCEAN, locationName: "La Puebla Real", mapsLink: "https://maps.app.goo.gl/ZccgnwxQkocC3nYU8", type: "continuous", start: "12:00", end: "20:00", duration: 25, description: "Inmersivo continuo" },
@@ -362,6 +407,14 @@
             { name: "Elucubraciones del Sereno (Tarde)", locationId: LOC.OCEAN, locationName: "La Puebla Real", mapsLink: "https://maps.app.goo.gl/xVWUtsXkkAcqyn8L7", type: "continuous", start: "18:00", end: "19:00", duration: 15 },
             { name: "El Sueño de Toledo", locationId: LOC.SUENO, locationName: "Gradas El Sueño de Toledo", type: "special", times: ["22:00"], duration: 80 }
         ];
+
+        let shows = [];
+        try {
+            const savedShows = localStorage.getItem('puydufou_shows');
+            shows = savedShows ? JSON.parse(savedShows) : [...defaultShows];
+        } catch(e) {
+            shows = [...defaultShows];
+        }
 
         // Adjusted walking matrix to reflect the proximity of Ocean (Puebla Real) to Vivar and Comedia, and the actual layout.
         const walkingMatrix = {
@@ -494,6 +547,29 @@
         }
 
         // --- HELPERS ---
+        function saveState() {
+            const state = {
+                selectedSessionsList,
+                includeQueue,
+                includeWalk
+            };
+            localStorage.setItem('puydufou_planner_state', JSON.stringify(state));
+        }
+
+        function loadState() {
+            const savedState = localStorage.getItem('puydufou_planner_state');
+            if (savedState) {
+                try {
+                    const parsedState = JSON.parse(savedState);
+                    if (parsedState.selectedSessionsList) selectedSessionsList = parsedState.selectedSessionsList;
+                    if (typeof parsedState.includeQueue === 'boolean') includeQueue = parsedState.includeQueue;
+                    if (typeof parsedState.includeWalk === 'boolean') includeWalk = parsedState.includeWalk;
+                } catch (e) {
+                    console.error("Error cargando el estado", e);
+                }
+            }
+        }
+
         function timeToDecimal(timeStr) {
             const [h, m] = timeStr.split(':').map(Number);
             return h + (m / 60);
@@ -582,6 +658,142 @@
             if (el) el.remove();
         }
 
+        // --- SETTINGS LOGIC ---
+        
+        function toggleSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            const isHidden = modal.classList.contains('hidden');
+            if (isHidden) {
+                document.getElementById('api-key-input').value = apiKey;
+                document.getElementById('api-key-status').classList.add('hidden');
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function exportItinerary() {
+            if (selectedSessionsList.length === 0) {
+                alert("Tu itinerario está vacío. Añade algunos espectáculos primero.");
+                return;
+            }
+            const data = {
+                selectedSessionsList,
+                includeQueue,
+                includeWalk
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "mi-itinerario-puydufou.json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+        }
+
+        function importItinerary(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsedData = JSON.parse(e.target.result);
+                    if (parsedData && Array.isArray(parsedData.selectedSessionsList)) {
+                        selectedSessionsList = parsedData.selectedSessionsList;
+                        if (typeof parsedData.includeQueue === 'boolean') includeQueue = parsedData.includeQueue;
+                        if (typeof parsedData.includeWalk === 'boolean') includeWalk = parsedData.includeWalk;
+                        
+                        // Sync checkboxes UI
+                        const queueCheckbox = document.getElementById('queue-toggle');
+                        const walkCheckbox = document.getElementById('walk-toggle');
+                        if (queueCheckbox) queueCheckbox.checked = includeQueue;
+                        if (walkCheckbox) walkCheckbox.checked = includeWalk;
+                        
+                        // Sync constraints text UI
+                        const statusText = document.getElementById('status-text');
+                        if(statusText) {
+                            let parts = [];
+                            if(includeWalk) parts.push("Caminatas");
+                            if(includeQueue) parts.push("15 min de cola");
+                            if(parts.length === 0) statusText.innerText = "Sin restricciones";
+                            else statusText.innerText = parts.join(" + ");
+                        }
+
+                        saveState();
+                        renderAgenda();
+                        renderTimeline();
+                        alert("¡Itinerario importado con éxito!");
+                        toggleSettingsModal();
+                    } else {
+                        alert("Error: El archivo no parece contener un itinerario válido.");
+                    }
+                } catch (error) {
+                    alert("Error al leer el archivo. Verifica que sea un archivo de itinerario correcto.");
+                }
+                event.target.value = ''; // Reset input
+            };
+            reader.readAsText(file);
+        }
+
+        function saveApiKey() {
+            const input = document.getElementById('api-key-input').value.trim();
+            apiKey = input;
+            localStorage.setItem('puydufou_apikey', apiKey);
+            document.getElementById('api-key-status').classList.remove('hidden');
+            updateAIVisibility();
+            renderSummary(); 
+            lucide.createIcons();
+        }
+
+        function updateAIVisibility() {
+            const aiBtn = document.getElementById('btn-ai-assistant');
+            if (apiKey) {
+                if (aiBtn) aiBtn.classList.remove('hidden');
+            } else {
+                if (aiBtn) aiBtn.classList.add('hidden');
+            }
+        }
+
+        function uploadShowsJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsedShows = JSON.parse(e.target.result);
+                    if (Array.isArray(parsedShows) && parsedShows.length > 0) {
+                        shows = parsedShows;
+                        localStorage.setItem('puydufou_shows', JSON.stringify(shows));
+                        selectedSessionsList = []; // Reiniciar itinerario
+                        saveState();
+                        renderAgenda();
+                        renderTimeline();
+                        alert("¡Horarios actualizados exitosamente! Tu itinerario se ha reiniciado.");
+                        toggleSettingsModal();
+                    } else {
+                        alert("Error: El archivo JSON debe contener un listado (array) de espectáculos válido.");
+                    }
+                } catch (error) {
+                    alert("Error al leer el archivo JSON: Verifique que el formato sea correcto. " + error.message);
+                }
+                event.target.value = ''; // Reset
+            };
+            reader.readAsText(file);
+        }
+
+        function restoreDefaultShows() {
+            if(confirm("¿Estás seguro de restaurar los horarios de fábrica? Tu itinerario actual se borrará.")) {
+                shows = [...defaultShows];
+                localStorage.removeItem('puydufou_shows');
+                selectedSessionsList = [];
+                saveState();
+                renderAgenda();
+                renderTimeline();
+                toggleSettingsModal();
+                alert("Horarios restaurados por defecto exitosamente.");
+            }
+        }
+
         // --- UI LOGIC ---
 
         function switchView(viewName) {
@@ -667,6 +879,7 @@
                 if(parts.length === 0) statusText.innerText = "Sin restricciones";
                 else statusText.innerText = parts.join(" + ");
             }
+            saveState();
             renderAgenda();
             renderTimeline();
         }
@@ -704,6 +917,7 @@
                     locationName: shows.find(s => s.name === showName)?.locationName || ''
                 });
             }
+            saveState();
             renderAgenda();
             renderTimeline();
         }
@@ -852,12 +1066,14 @@
                 content.appendChild(card);
             });
 
-            // ADD AI ANALYSIS SECTION
-            const analysisDiv = document.createElement('div');
-            analysisDiv.id = "summary-analysis-controls"; 
-            analysisDiv.className = "mt-6 border-t border-slate-200 pt-4 break-inside-avoid";
-            analysisDiv.innerHTML = `<div class="flex justify-between items-center mb-2"><h4 class="font-bold text-indigo-900 text-sm flex items-center gap-1"><i data-lucide="bot" class="w-4 h-4"></i> Opinión del Juglar</h4><button id="btn-analyze-plan" onclick="analyzePlan()" class="text-xs bg-indigo-100 hover:bg-indigo-200 text-indigo-700 px-3 py-1.5 rounded-full flex items-center gap-1 transition-colors font-medium"><i data-lucide="sparkles" class="w-3 h-3"></i> Analizar</button></div><div id="summary-analysis" class="text-sm text-slate-600 bg-indigo-50 p-3 rounded-lg hidden prose prose-sm max-w-none border border-indigo-100"></div>`;
-            content.appendChild(analysisDiv);
+            // ADD AI ANALYSIS SECTION ONLY IF API KEY EXISTS
+            if (apiKey) {
+                const analysisDiv = document.createElement('div');
+                analysisDiv.id = "summary-analysis-controls"; 
+                analysisDiv.className = "mt-6 border-t border-slate-200 pt-4 break-inside-avoid";
+                analysisDiv.innerHTML = `<div class="flex justify-between items-center mb-2"><h4 class="font-bold text-indigo-900 text-sm flex items-center gap-1"><i data-lucide="bot" class="w-4 h-4"></i> Opinión del Juglar</h4><button id="btn-analyze-plan" onclick="analyzePlan()" class="text-xs bg-indigo-100 hover:bg-indigo-200 text-indigo-700 px-3 py-1.5 rounded-full flex items-center gap-1 transition-colors font-medium"><i data-lucide="sparkles" class="w-3 h-3"></i> Analizar</button></div><div id="summary-analysis" class="text-sm text-slate-600 bg-indigo-50 p-3 rounded-lg hidden prose prose-sm max-w-none border border-indigo-100"></div>`;
+                content.appendChild(analysisDiv);
+            }
 
             footer.innerHTML = `<div class="font-medium text-slate-700">${selectedSessionsList.length} espectáculos</div><div class="font-bold text-indigo-600 flex items-center gap-1"><i data-lucide="map" class="w-4 h-4"></i> ${totalDist} km totales</div>`;
             
@@ -1042,6 +1258,28 @@
         });
 
         document.addEventListener('DOMContentLoaded', () => {
+            // Configurar visibilidad IA según si hay Key guardada
+            updateAIVisibility();
+
+            // Load saved state before rendering
+            loadState();
+
+            // Sync UI switches with loaded state
+            const queueCheckbox = document.getElementById('queue-toggle');
+            const walkCheckbox = document.getElementById('walk-toggle');
+            if (queueCheckbox) queueCheckbox.checked = includeQueue;
+            if (walkCheckbox) walkCheckbox.checked = includeWalk;
+            
+            // Sync initial status text logic
+            const statusText = document.getElementById('status-text');
+            if(statusText) {
+                let parts = [];
+                if(includeWalk) parts.push("Caminatas");
+                if(includeQueue) parts.push("15 min de cola");
+                if(parts.length === 0) statusText.innerText = "Sin restricciones";
+                else statusText.innerText = parts.join(" + ");
+            }
+
             renderAgenda();
             lucide.createIcons();
             const modal = document.getElementById('ai-modal');
